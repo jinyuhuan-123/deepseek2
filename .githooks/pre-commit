@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+branch=$(git symbolic-ref --quiet --short HEAD) || { printf '禁止在分离 HEAD 上提交。\n' >&2; exit 1; }
+bash scripts/check-policy.sh branch "$branch"
+git diff --cached --no-renames --name-only --diff-filter=ACMRT -z | bash scripts/check-policy.sh paths
